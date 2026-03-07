@@ -6,16 +6,16 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = True
     
-    OLLAMA_BASE_URL: str = ""
-    DEFAULT_LLM_MODEL: str = ""
-    DEFAULT_VISION_MODEL: str = ""
-    EMBEDDING_MODEL: str = ""
+    OLLAMA_BASE_URL: str = "http://localhost:11434/"
+    DEFAULT_LLM_MODEL: str = "llama3.1:8b"
+    DEFAULT_VISION_MODEL: str = "llava:latest"
+    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     
-    CHROMA_PERSIST_DIR: str = ""
+    CHROMA_PERSIST_DIR: str = "./chroma_db"
     
-    MAX_UPLOAD_SIZE_MB: int = 0
-    CHUNK_SIZE: int = 0
-    CHUNK_OVERLAP: int = 0
+    MAX_UPLOAD_SIZE_MB: int = 50
+    CHUNK_SIZE: int = 1000
+    CHUNK_OVERLAP: int = 200
     
     class Config:
         env_file = ".env"
