@@ -55,7 +55,7 @@ async def upload_document(file: UploadFile = File(...)) -> Dict:
         
         # Add file info to result
         result['file_info'] = {
-            'filename': file.filename,
+'filename': file.filename,
             'file_id': file_id,
             'size_bytes': file_path.stat().st_size
         }
@@ -66,7 +66,7 @@ async def upload_document(file: UploadFile = File(...)) -> Dict:
         # Clean up file if processing failed
         if file_path.exists():
             file_path.unlink()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal Server Error")
     
     finally:
         file.file.close()
